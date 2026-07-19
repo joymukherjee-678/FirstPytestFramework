@@ -1,10 +1,27 @@
+# from xlrd import *
+#
+# def read():
+#    wb=open_workbook("C:\\Users\\User\\PycharmProjects\\framework_DempAppQspiders\\generic_utilities\\test_data.xlsx")
+#    sheet=wb.sheet_by_name("Sheet1")
+#    row=sheet.row_values(1)               #['arbin','arbin@gmail.com',8687678]
+#    username=row[0]
+#    email=row[1]
+#    pwd=row[2]
+#    return username,email,pwd
+
+import os
 from xlrd import *
 
 def read():
-   wb=open_workbook("C:\\Users\\User\\PycharmProjects\\framework_DempAppQspiders\\generic_utilities\\test_data.xlsx")
-   sheet=wb.sheet_by_name("Sheet1")
-   row=sheet.row_values(1)               #['arbin','arbin@gmail.com',8687678]
-   username=row[0]
-   email=row[1]
-   pwd=row[2]
-   return username,email,pwd
+    a=os.path.join(
+        os.getcwd(),
+        "generic_utilities",
+        "test_data.xlsx"
+    )
+    wb=open_workbook(a)
+    sheet=wb.sheet_by_name("Sheet1")
+    row=sheet.row_values(1)               #['arbin','arbin@gmail.com',8687678]
+    username=row[0]
+    email=row[1]
+    pwd=row[2]
+    return username,email,pwd
